@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Stock Scope{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <svg class="logo-svg" viewBox="0 0 150 40" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Logo Mark -->
+                    <g>
+                        <!-- Background circle -->
+                        <circle cx="15" cy="20" r="15" fill="#17a2b8" opacity="0.1"/>
+                        
+                        <!-- Y-axis -->
+                        <line x1="10" y1="28" x2="10" y2="12" stroke="#17a2b8" stroke-width="2"/>
+                        
+                        <!-- X-axis -->
+                        <line x1="10" y1="28" x2="20" y2="28" stroke="#17a2b8" stroke-width="2"/>
+                        
+                        <!-- Chart line points -->
+                        <polyline points="12,24 14,20 16,22 18,16 20,18" 
+                                  fill="none" stroke="#17a2b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        
+                        <!-- Up arrow -->
+                        <polygon points="20,14 22,14 21,11 20,14" fill="#0fbfc0"/>
+                        <line x1="21" y1="14" x2="21" y2="18" stroke="#0fbfc0" stroke-width="1.5"/>
+                    </g>
+                    
+                    <!-- Text -->
+                    <g>
+                        <text x="32" y="26" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">Stock</text>
+                        <text x="98" y="26" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#17a2b8">Scope</text>
+                    </g>
+                </svg>
+            </div>
+            
+            {% if session.get('username') %}
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ url_for('index') }}">Home</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('trade') }}">Trade</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('portfolio') }}">Portfolio</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('transactions') }}">History</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('about') }}">About</a>
+                </li>
+                <li>
+                    <span class="username">{{ session.get('username') }}</span>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                </li>
+            </ul>
+            {% else %}
+            <ul class="nav-links">
+                <li>
+                    <a href="{{ url_for('index') }}">Home</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('about') }}">About</a>
+                </li>
+                <li>
+                    <a href="{{ url_for('login') }}">Login</a>
+                </li>
+                <li>
+                    <a href="/admin/login">Admin Login</a>
+                </li>
+            </ul>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} alert-dismissible">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-dismiss="alert">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 Stock Scope. All rights reserved. | Simulated trading for educational purposes.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

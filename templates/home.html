@@ -1,0 +1,524 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Stock Scope{% endblock %}
+
+{% block content %}
+<div class="home-page">
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Stock Scope</h1>
+            <p class="hero-subtitle">Master the Art of Stock Trading with Real-Time Data and Intuitive Tools</p>
+            <div class="hero-buttons">
+                {% if session.get('username') %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-large">Go to Dashboard</a>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-primary btn-large">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn btn-secondary btn-large">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+        <div class="hero-image">
+            <svg viewBox="0 0 300 200" class="stock-chart-svg">
+                <!-- Gradient definitions -->
+                <defs>
+                    <linearGradient id="chartGradient" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" style="stop-color:#17a2b8;stop-opacity:0.2" />
+                        <stop offset="100%" style="stop-color:#17a2b8;stop-opacity:0.8" />
+                    </linearGradient>
+                    <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#17a2b8;stop-opacity:0.6" />
+                        <stop offset="100%" style="stop-color:#0fbfc0;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Grid lines -->
+                <line x1="20" y1="30" x2="280" y2="30" stroke="#e8f0f7" stroke-width="1"/>
+                <line x1="20" y1="70" x2="280" y2="70" stroke="#e8f0f7" stroke-width="1"/>
+                <line x1="20" y1="110" x2="280" y2="110" stroke="#e8f0f7" stroke-width="1"/>
+                <line x1="20" y1="150" x2="280" y2="150" stroke="#e8f0f7" stroke-width="1"/>
+                
+                <!-- Axis -->
+                <line x1="20" y1="170" x2="280" y2="170" stroke="#17a2b8" stroke-width="2"/>
+                <line x1="20" y1="20" x2="20" y2="170" stroke="#17a2b8" stroke-width="2"/>
+                
+                <!-- Chart area (filled area under curve) -->
+                <path d="M 20 170 L 50 120 L 80 95 L 110 85 L 140 70 L 170 55 L 200 50 L 230 40 L 260 30 L 280 25 L 280 170 Z" 
+                      fill="url(#chartGradient)" />
+                
+                <!-- Chart line (main trend line) -->
+                <polyline points="20,170 50,120 80,95 110,85 140,70 170,55 200,50 230,40 260,30 280,25" 
+                          fill="none" stroke="url(#lineGradient)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                          class="chart-line-animation"/>
+                
+                <!-- Data points -->
+                <circle cx="50" cy="120" r="4" fill="#17a2b8" class="data-point" style="animation-delay: 0.1s"/>
+                <circle cx="80" cy="95" r="4" fill="#17a2b8" class="data-point" style="animation-delay: 0.2s"/>
+                <circle cx="110" cy="85" r="4" fill="#17a2b8" class="data-point" style="animation-delay: 0.3s"/>
+                <circle cx="140" cy="70" r="4" fill="#17a2b8" class="data-point" style="animation-delay: 0.4s"/>
+                <circle cx="170" cy="55" r="4" fill="#17a2b8" class="data-point" style="animation-delay: 0.5s"/>
+                <circle cx="200" cy="50" r="4" fill="#17a2b8" class="data-point" style="animation-delay: 0.6s"/>
+                <circle cx="230" cy="40" r="4" fill="#0fbfc0" class="data-point" style="animation-delay: 0.7s"/>
+                <circle cx="260" cy="30" r="4" fill="#0fbfc0" class="data-point" style="animation-delay: 0.8s"/>
+                <circle cx="280" cy="25" r="5" fill="#0fbfc0" class="data-point-final" style="animation-delay: 0.9s"/>
+                
+                <!-- Up arrow indicator -->
+                <g class="arrow-indicator" transform="translate(260, 10)">
+                    <polygon points="0,10 -6,-2 -3,-2 -3,-10 3,-10 3,-2 6,-2" fill="#0fbfc0"/>
+                </g>
+                
+                <!-- Percentage text -->
+                <text x="280" y="15" font-size="12" font-weight="bold" fill="#0fbfc0" text-anchor="end">+24.5%</text>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose Stock Scope?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-tachometer-alt"></i>
+                <h3>Real-Time Trading</h3>
+                <p>Execute buy and sell orders instantly with live market data and competitive pricing.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-chart-pie"></i>
+                <h3>Portfolio Management</h3>
+                <p>Track your investments, view your portfolio performance, and analyze your holdings.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-history"></i>
+                <h3>Transaction History</h3>
+                <p>Keep detailed records of all your trades with comprehensive transaction history.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-lock"></i>
+                <h3>Secure & Reliable</h3>
+                <p>Your data is protected with enterprise-grade security and AWS infrastructure.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Responsive Design</h3>
+                <p>Trade anytime, anywhere with our fully responsive web application.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Educational</h3>
+                <p>Perfect for learning stock trading with simulated real-world trading experience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <h3>10,000+</h3>
+            <p>Active Users</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Stock Symbols</p>
+        </div>
+        <div class="stat-item">
+            <h3>24/7</h3>
+            <p>Platform Availability</p>
+        </div>
+        <div class="stat-item">
+            <h3>Zero</h3>
+            <p>Hidden Fees</p>
+        </div>
+    </section>
+
+    <!-- How it Works Section -->
+    <section class="how-it-works">
+        <h2>How Stock Scope Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Create Account</h3>
+                <p>Sign up with your email and create a secure account</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Get Starting Capital</h3>
+                <p>Receive $10,000 in virtual trading capital</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Start Trading</h3>
+                <p>Buy and sell stocks from our curated list</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Track Performance</h3>
+                <p>Monitor your portfolio and analyze your gains</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <h2>Ready to Start Trading?</h2>
+        <p>Join thousands of traders learning on Stock Scope today</p>
+        {% if not session.get('username') %}
+        <a href="{{ url_for('signup') }}" class="btn btn-primary btn-large">Get Started Now</a>
+        {% endif %}
+    </section>
+</div>
+
+<style>
+.home-page {
+    margin: 0;
+}
+
+/* Hero Section */
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 80px 40px;
+    background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+    color: white;
+    min-height: 600px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin: 0 0 20px 0;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.hero-subtitle {
+    font-size: 20px;
+    margin: 0 0 30px 0;
+    opacity: 0.95;
+    color: #e8f0f7;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.hero-image {
+    font-size: 200px;
+    text-align: center;
+    color: #0fbfc0;
+}
+
+.stock-chart-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 10px 30px rgba(15, 191, 192, 0.6));
+    animation: floatChart 3s ease-in-out infinite;
+    opacity: 0.85;
+}
+
+@keyframes floatChart {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.chart-line-animation {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: drawLine 2s ease-in-out forwards;
+}
+
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.data-point {
+    animation: popPoint 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    opacity: 0;
+}
+
+@keyframes popPoint {
+    0% {
+        opacity: 0;
+        r: 0;
+    }
+    50% {
+        opacity: 1;
+        r: 6;
+    }
+    100% {
+        opacity: 1;
+        r: 4;
+    }
+}
+
+.data-point-final {
+    animation: pulsePoint 1.5s ease-in-out infinite;
+    opacity: 1;
+}
+
+@keyframes pulsePoint {
+    0%, 100% {
+        r: 5;
+        filter: drop-shadow(0 0 0 rgba(15, 191, 192, 0));
+    }
+    50% {
+        r: 7;
+        filter: drop-shadow(0 0 8px rgba(15, 191, 192, 0.8));
+    }
+}
+
+.arrow-indicator {
+    animation: slideArrow 0.6s ease-out 2s forwards;
+    opacity: 0;
+}
+
+@keyframes slideArrow {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn-large {
+    padding: 14px 40px !important;
+    font-size: 16px !important;
+    text-decoration: none;
+    display: inline-block;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #17a2b8;
+    color: white;
+    border: 2px solid #17a2b8;
+}
+
+.btn-primary:hover {
+    background-color: #138496;
+    border-color: #138496;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(23, 162, 184, 0.3);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: #17a2b8;
+    border: 2px solid #17a2b8;
+}
+
+.btn-secondary:hover {
+    background-color: #17a2b8;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(23, 162, 184, 0.3);
+}
+
+/* Features Section */
+.features {
+    padding: 80px 40px;
+    background: #f8f9fb;
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 60px;
+    color: #1a3a52;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(26, 58, 82, 0.08);
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+    border-top: 3px solid transparent;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(26, 58, 82, 0.15);
+    border-top-color: #17a2b8;
+}
+
+.feature-card i {
+    font-size: 48px;
+    color: #17a2b8;
+    margin-bottom: 20px;
+}
+
+.feature-card h3 {
+    font-size: 20px;
+    margin: 20px 0 15px 0;
+    color: #1a3a52;
+}
+
+.feature-card p {
+    color: #555;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Stats Section */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;1a3a52 0%, #2c5aa0 100%);
+    color: white;
+    text-align: center;
+}
+
+.stat-item h3 {
+    font-size: 40px;
+    margin: 0 0 10px 0;
+    font-weight: 700;
+    color: #17a2b8;
+}
+
+.stat-item p {
+    font-size: 18px;
+    margin: 0;
+    opacity: 0.9;
+    color: #e8f0f78px;
+    margin: 0;
+    opacity: 0.9;
+}
+
+/* How it Works Section */
+.how-it-works {8f9fb;
+}
+
+.how-it-works h2 {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 60px;
+    color: #1a3a52;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.step {
+    text-align: center;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #1a3a52 0%, #2c5aa0 100%);
+    color: #17a2b8;
+    font-size: 28px;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    box-shadow: 0 4px 15px rgba(26, 58, 82, 0.2);
+}
+
+.step h3 {
+    font-size: 20px;
+    margin: 15px 0 10px 0;
+    color: #1a3a52;
+}
+
+.step p {
+    color: #555
+.step p {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* CTA Section */
+.cta {
+    padding: 80px 40px;1a3a52 0%, #2c5aa0 100%);
+    color: white;
+    text-align: center;
+}
+
+.cta h2 {
+    font-size: 40px;
+    margin: 0 0 20px 0;
+    color: #ffffff;
+}
+
+.cta p {
+    font-size: 20px;
+    margin: 0 0 30px 0;
+    opacity: 0.95;
+    color: #e8f0f70px 0;
+    opacity: 0.95;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 20px;
+        min-height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-subtitle {
+        font-size: 16px;
+    }
+
+    .hero-image {
+        font-size: 100px;
+    }
+
+    .features,
+    .how-it-works,
+    .cta {
+        padding: 40px 20px;
+    }
+
+    .features h2,
+    .how-it-works h2,
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn-large {
+        width: 100%;
+        text-align: center;
+    }
+}
+</style>
+{% endblock %}
